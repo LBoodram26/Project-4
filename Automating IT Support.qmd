@@ -1,0 +1,109 @@
+---
+title: "Automating IT Support: Classifying Help Desk Tickets Using Machine Learning"
+subtitle: "DATA 607 - Project Approach"
+author: "Lakeranie Boodram"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    code-fold: true
+    embed-resources: true
+editor: visual
+---
+
+## Introduction
+
+As someone who works in IT, I have always been interested in the variety of support issues that can arise in an organization on any particular day, whether that be someone asking for assistance resetting their passwords, to the more complicated issue involving an employee's machine, application or connectivity to the network. The issue is often to be reviewed and categorised manually and this can sometimes be quite time-consuming, depending on how many outstanding tickets there are.
+
+I wanted to take the opportunity in this project to examine whether the power of machine learning can assist in this process of automatically categorising IT support tickets, simply by analysing the ticket description. I picked this topic not only because it relates to my work, but it also gives me the opportunity to experiment with the various data science topics we explored during the course.
+
+## Research Question
+
+Can machine learning accurately classify IT support tickets into appropriate categories based on their written descriptions?
+
+I would also like to explore which types of tickets are easier to classify, which words are commonly associated with different technical issues, and whether automated classification could improve the overall IT support process.
+
+## Data Source
+
+I plan to use a publicly available dataset from Zenodo that contains previously classified IT support tickets. Since these tickets have already been categorized, I can use them to train machine learning models and test how well the models identify different types of technical issues.
+
+Although I work in IT, I decided to use a public dataset to avoid any concerns regarding employee privacy or confidential company information.
+
+**Data Source:** [Classification of IT Support Tickets](https://zenodo.org/records/7384758)
+
+## Proposed Approach
+
+I will complete this project using R in RStudio and document my analysis using Quarto. Before building the classification models, I want to spend some time understanding the dataset and exploring the information available.
+
+### 1. Data Acquisition
+
+I will download the publicly available dataset and import it into R using the `readr` package.
+
+### 2. Data Cleaning
+
+I will use `dplyr` and `tidyr` to review the dataset for missing information, duplicate records, inconsistent formatting, and unnecessary information.
+
+### 3. Exploratory Data Analysis
+
+I will explore the different ticket categories and identify patterns within the data. I also want to examine whether certain categories contain more support tickets than others.
+
+### 4. Text Preprocessing
+
+Using packages such as `tidytext`, `stringr`, and `textrecipes`, I will prepare the ticket descriptions for analysis. This will include converting text to lowercase, removing unnecessary punctuation, tokenizing words, and removing common words that may not contribute to the classification process.
+
+I also plan to explore TF-IDF as a way of identifying words that are more meaningful when classifying different types of support tickets.
+
+### 5. Training and Testing
+
+I will use separate training and testing datasets. The training dataset will allow the models to learn from previously classified support tickets, while the testing dataset will help determine how accurately the models classify tickets they have not seen before.
+
+### 6. Model Development
+
+I plan to build and compare two machine learning models:
+
+- Naive Bayes
+- Logistic Regression
+
+I will use R packages such as `tidymodels`, `naivebayes`, `discrim`, and `glmnet` to develop the classification models.
+
+### 7. Model Evaluation
+
+I will compare the performance of both models using accuracy, precision, recall, F1 score, and confusion matrices. This will help me understand which model performs better and which types of support tickets are more difficult to classify.
+
+### 8. Classifying New Support Tickets
+
+Once the models have been trained, I will create several realistic IT support requests based on common workplace technical issues. I will then use the models to predict their categories and compare the predictions with the expected results.
+
+## Data Visualization
+
+I would like to include several visualizations throughout the project to make the results easier to understand. I plan to use `ggplot2` to create the following visualizations:
+
+- Distribution of support tickets by category.
+- Most frequently used words within each category.
+- Confusion matrix heatmaps.
+- Comparison of classification model performance.
+- Predicted categories for new support tickets.
+
+These visualizations will help me identify patterns and better understand where the models perform well or struggle.
+
+## Potential Challenges
+
+I anticipate some issues in the course of the activity. The first issue is that employees may describe the technical issue in different ways. For example, one employee might state that an application is not working, while another employee might state that he or she cannot access an application. Although these statements appear to convey the same issue, the model may interpret them differently.
+
+Another challenge is that the same issue can be classified into more than one category. Additionally, some factors such as the diversity in language and the availability of different support tickets may influence the performance of the model.
+
+I will take these challenges into account while working with the dataset and assessing the performance of the model.
+
+## Expected Outcome
+
+By the completion of this project, I would like to have gained greater understanding of the potential of machine learning in classification of written texts, more specifically, in classifying IT support tickets. I am curious about how accurate these predictive models would be in category assignment and whether or not such automation can provide any value in the real work environment.
+
+Though I am not hoping for machine learning to replace manual review in its entirety, I believe that machine learning can offer some significant value in the aspect of minimisation of redundant actions and thus allowing IT teams to focus their energies on resolving rather than organizing support requests.
+
+## References
+
+- Zenodo. Classification of IT Support Tickets. <https://zenodo.org/records/7384758>
+- Silge, J., & Robinson, D. Text Mining with R: A Tidy Approach. <https://www.tidytextmining.com/>
+- Tidymodels. <https://www.tidymodels.org/>
+- Textrecipes. <https://textrecipes.tidymodels.org/>
